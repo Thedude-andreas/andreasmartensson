@@ -15,33 +15,33 @@ export type Project = {
 )
 
 export const simulator = {
-  name: 'LBFK-simulatorn',
+  name: 'LBFK Simulator',
   icon: 'plane',
-  summary: 'Flyg längs Norrbottens kust i webbläsaren.',
+  summary: 'Fly along the coast of Norrbotten in your browser.',
   kind: 'direct',
-  link: { label: 'Starta', href: 'https://sim.lbfk.com/' },
+  link: { label: 'Launch', href: 'https://sim.lbfk.com/' },
 } satisfies Project
 
 export const slopeTrace = {
   name: 'SlopeTrace',
   icon: 'app',
-  summary: 'Spåra skidåk och se vägen nedför backen i 3D.',
+  summary: 'Track your ski runs and view them in 3D.',
   kind: 'direct',
-  link: { label: 'Till appen', href: '/SlopeTrace/' },
+  link: { label: 'Get the app', href: '/SlopeTrace/' },
 } satisfies Project
 
 export const downloadManager = {
   name: 'AMC Download Manager',
   icon: 'app',
-  summary: 'Öppna din senaste nedladdning med ett tryck.',
+  summary: 'Open your latest download with one tap.',
   kind: 'direct',
-  link: { label: 'Till appen', href: '/AMCDM/' },
+  link: { label: 'Get the app', href: '/AMCDM/' },
 } satisfies Project
 
 const apdStudio = {
   name: 'APDStudio',
   icon: 'cube',
-  summary: 'Planera byggarbetsplatsens utformning i 3D.',
+  summary: 'Plan construction site layouts in 3D.',
   kind: 'login',
   href: 'https://apdstudio.se/',
 } satisfies Project
@@ -49,16 +49,16 @@ const apdStudio = {
 const storgrundet = {
   name: 'Storgrundet',
   icon: 'boat',
-  summary: 'Följ hästbanan vid Törefors bruk omkring 1875.',
+  summary: 'Follow the horse-drawn railway at Törefors in 1875.',
   kind: 'description',
-  text: 'Led en häst med två malmvagnar över bron till Storgrundet. Vid kajen ger du tecken till kranföraren och följer arbetet från pråmen.',
-  link: { label: 'Besök Storgrundet', href: 'https://torefors-bruk.caterpillar-80.chatgpt.site/' },
+  text: 'Lead a horse pulling two ore wagons across the bridge to Storgrundet. Signal the crane operator at the quay, then watch from the barge as the crane lifts each wagon.',
+  link: { label: 'Visit Storgrundet', href: 'https://torefors-bruk.caterpillar-80.chatgpt.site/' },
 } satisfies Project
 
 const tempSense = {
   name: 'TempSense',
   icon: 'temp',
-  summary: 'Följ temperatur, luftfuktighet och lufttryck.',
+  summary: 'Monitor temperature, humidity and air pressure.',
   kind: 'restricted',
 } satisfies Project
 
@@ -66,115 +66,115 @@ export const preview = [apdStudio, storgrundet, tempSense]
 
 export const categories: { title: string; projects: Project[] }[] = [
   {
-    title: 'Flyg',
+    title: 'Aviation',
     projects: [
       simulator,
       {
-        name: 'AXIS för iPad',
+        name: 'AXIS for iPad',
         icon: 'app',
-        summary: 'Öva på flyginstrument med pekskärm eller fysiska reglage.',
+        summary: 'Practice using flight instruments on an iPad.',
         kind: 'description',
-        text: 'Träna på instrument och kartvisning direkt på en iPad. För den som vill bygga en egen panel finns stöd för fysiska reglage.',
-        link: { label: 'Öppna AXIS', href: 'https://sim.lbfk.com/axis/' },
+        text: 'Switch between the instrument panel and the moving map, or use both side by side. Use the touchscreen or connect physical controls to build your own panel.',
+        link: { label: 'Open AXIS', href: 'https://sim.lbfk.com/axis/' },
       },
       {
         name: 'VFRplan',
         icon: 'route',
-        summary: 'Planera flygrutter i Sverige och skriv ut färdplanen.',
+        summary: 'Plan a flight in Sweden and print your navigation log.',
         kind: 'description',
-        text: 'Markera brytpunkter på kartan och samla radiouppgifter, bränsleberäkningar samt vikt och balans i en utskrivbar driftfärdplan.',
-        link: { label: 'Öppna VFRplan', href: 'https://vfrplan.se/' },
+        text: 'Plot waypoints on a map and bring radio frequencies, fuel estimates and weight and balance calculations together in a printable flight log.',
+        link: { label: 'Open VFRplan', href: 'https://vfrplan.se/' },
       },
       {
         name: 'OSH26',
         icon: 'plane',
-        summary: 'Karta och gemensam planering för AirVenture 2026.',
+        summary: 'A map and group planner for AirVenture 2026.',
         kind: 'description',
-        text: 'En mobilanpassad karta över flygevenemanget i Oshkosh. Utställare och programpunkter kopplas till platser på kartan.',
+        text: 'Find exhibitors and events on a mobile map of the Oshkosh airshow grounds and coordinate plans with your group.',
       },
       {
         name: 'AirVenture Map Lab',
         icon: 'route',
-        summary: 'Passa in en evenemangskarta på en vanlig karta.',
+        summary: 'Align a venue map with a street map.',
         kind: 'description',
-        text: 'Välj samma landmärken på båda kartorna och justera det genomskinliga kartlagret för att se hur väl de stämmer överens.',
+        text: 'Pick matching landmarks on both maps. Adjust the opacity of the overlay to check how well the paths and buildings line up.',
       },
       {
         name: 'LBFK Invoicer',
         icon: 'file',
-        summary: 'Skapa fakturor och kvitton för flygbränsle.',
+        summary: 'Create invoices and receipts for aviation fuel.',
         kind: 'description',
-        text: 'Ett tillägg för WordPress som gör om underlag för bränsleförsäljning till fakturor och kvitton i PDF-format.',
+        text: 'A WordPress plugin that turns fuel sales records into PDF invoices and receipts.',
       },
     ],
   },
   {
-    title: 'Bygg',
+    title: 'Construction',
     projects: [
       apdStudio,
       {
         name: 'WBS Studio',
         icon: 'drawing',
-        summary: 'Dela upp projekt i arbetspaket och koppla dem till ritningar.',
+        summary: 'Link work packages to construction drawings.',
         kind: 'description',
-        text: 'Beskriv arbetets omfattning, samla tillhörande ritningar och exportera projektets struktur och beskrivningar till dokument.',
+        text: 'Break a project down into work packages, describe the scope of each one and attach the relevant drawings. Export the structure and descriptions as project documents.',
       },
       {
         name: 'Tidlapp',
         icon: 'file',
-        summary: 'Hantera digitala följesedlar i byggprojekt.',
+        summary: 'Manage digital delivery notes on construction projects.',
         kind: 'description',
-        text: 'En prototyp för att läsa in följesedlar, granska leveranser och följa upp avvikelser mot kalkylen.',
+        text: 'A prototype for importing delivery notes, reviewing deliveries and comparing actual costs with the original estimate.',
       },
     ],
   },
   {
-    title: 'Spel',
+    title: 'Games',
     projects: [
       storgrundet,
       {
-        name: 'Majkens spelhåla',
+        name: 'Majken’s Arcade',
         icon: 'game',
-        summary: 'En samling små spel med Bosse i huvudrollen.',
+        summary: 'A collection of mini-games starring Bosse.',
         kind: 'description',
-        text: 'Hoppa över elefanter, leta efter morötter i en labyrint eller försök överlista målvakten på hockeyrinken.',
-        link: { label: 'Öppna spelhålan', href: 'https://andreasmartensson.com/bosse-hoppar/' },
+        text: 'Jump over elephants, hunt for carrots in a maze or try to outsmart the goalie on the ice.',
+        link: { label: 'Visit the arcade', href: 'https://andreasmartensson.com/bosse-hoppar/' },
       },
       {
-        name: '99 nätter på Kronan',
+        name: '99 Nights in Kronan',
         icon: 'game',
-        summary: 'Hjälp en kanin att klara nätterna på Kronan.',
+        summary: 'Help a rabbit survive the nights in Kronan.',
         kind: 'description',
-        text: 'Leta efter morötter i kvarteret medan det är ljust. När mörkret faller gäller det att hålla sig undan räven och katten.',
-        link: { label: 'Spela', href: '/99-natter-pa-kronan/' },
+        text: 'Search the neighborhood for carrots while the sun is up. After dark, keep clear of the fox and the cat.',
+        link: { label: 'Play in Swedish', href: '/99-natter-pa-kronan/' },
       },
     ],
   },
   {
-    title: 'Teknik och data',
+    title: 'Hardware and data',
     projects: [
       {
         name: 'ISS Live Dashboard',
         icon: 'space',
-        summary: 'Följ rymdstationens position och mätvärden.',
+        summary: 'Track the International Space Station in real time.',
         kind: 'description',
-        text: 'En karta och instrument som visar rymdstationens färd och hur systemen ombord arbetar, med offentliga data från NASA.',
-        link: { label: 'Visa mätvärden', href: 'https://iss.andreasmartensson.com/' },
+        text: 'Follow the station’s orbit on a map and see how its onboard systems are running using public telemetry from NASA.',
+        link: { label: 'View dashboard', href: 'https://iss.andreasmartensson.com/' },
       },
       tempSense,
       {
         name: 'FADEC',
         icon: 'chip',
-        summary: 'Temperaturstyrd motorvärmning för flygplan.',
+        summary: 'Control aircraft engine heaters based on temperature.',
         kind: 'description',
-        text: 'Ett system som anpassar förvärmningstiden efter utomhustemperaturen. Styrningen bygger på en Raspberry Pi.',
+        text: 'A Raspberry Pi controller uses the outside temperature to decide how long to preheat an aircraft engine.',
       },
       {
         name: 'METAR Display',
         icon: 'chip',
-        summary: 'Flygväder och prognoser på en liten LED-display.',
+        summary: 'Airport weather and forecasts on a small LED display.',
         kind: 'description',
-        text: 'En uppkopplad ljusskylt som växlar mellan väderobservationer och prognoser för en vald flygplats.',
+        text: 'Choose an airport and the display alternates between its latest weather observation (METAR) and forecast (TAF).',
       },
     ],
   },

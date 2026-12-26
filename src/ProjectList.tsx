@@ -41,8 +41,8 @@ function ProjectRow({ project }: { project: Project }) {
         <summary className="project-row">
           {info}
           <span className="action">
-            <span className="expand">Om projektet</span>
-            <span className="collapse">Stäng</span>
+            <span className="expand">Details</span>
+            <span className="collapse">Close</span>
             <span className="toggle" aria-hidden="true" />
           </span>
         </summary>
@@ -59,12 +59,12 @@ function ProjectRow({ project }: { project: Project }) {
       {info}
       {project.kind === 'direct' && <ProjectLink link={project.link} project={project.name} />}
       {project.kind === 'login' && (
-        <ProjectLink link={{ label: 'Logga in', href: project.href }} project={project.name} login />
+        <ProjectLink link={{ label: 'Sign in', href: project.href }} project={project.name} login />
       )}
       {project.kind === 'restricted' && (
         <span className="action restricted">
           <Icon name="lock" />
-          Konto krävs
+          Account required
         </span>
       )}
     </div>

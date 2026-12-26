@@ -5,7 +5,7 @@ import { ProjectList } from './ProjectList'
 import { categories, projectCount } from './projects'
 
 function App() {
-  const catalogue = location.pathname === '/projekt/' || location.pathname === '/projekt'
+  const catalogue = ['/projects', '/projects/', '/projekt', '/projekt/'].includes(location.pathname)
 
   return (
     <div className="site" id="top">
@@ -16,12 +16,12 @@ function App() {
           </svg>
           andreasmartensson.com
         </a>
-        <nav aria-label="Huvudmeny">
+        <nav aria-label="Main navigation">
           <a href="/" aria-current={!catalogue ? 'page' : undefined}>
-            Utvalt
+            Featured
           </a>
-          <a href="/projekt/" aria-current={catalogue ? 'page' : undefined}>
-            Projektkatalog <sup>{projectCount}</sup>
+          <a href="/projects/" aria-current={catalogue ? 'page' : undefined}>
+            All projects <sup>{projectCount}</sup>
           </a>
         </nav>
       </header>
@@ -29,7 +29,7 @@ function App() {
       <main>
         {catalogue ? (
           <>
-            <h1 className="catalogue-title">Projektkatalog</h1>
+            <h1 className="catalogue-title">All projects</h1>
             {categories.map(({ title, projects }) => (
               <section className="category" key={title}>
                 <h2>{title}</h2>
@@ -47,8 +47,8 @@ function App() {
           <Icon name="mail" />
           andreas@andreasmartensson.com
         </a>
-        <a href="#top" aria-label="Till toppen">
-          <span>Till toppen</span>
+        <a href="#top" aria-label="Back to top">
+          <span>Back to top</span>
           <Icon name="up" />
         </a>
       </footer>

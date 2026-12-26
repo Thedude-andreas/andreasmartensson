@@ -6,7 +6,7 @@ import { downloadManager, preview, projectCount, simulator, slopeTrace } from '.
 export function Home() {
   return (
     <>
-      <div className="intro" lang="en">
+      <div className="intro">
         <h1>
           Where obscure projects go to die <em>(or occasionally launch).</em>
         </h1>
@@ -19,14 +19,14 @@ export function Home() {
           width="1920"
           height="804"
           fetchPriority="high"
-          alt="SE-MCZ lyfter från vattnet i kvällsljus i trailern för LBFK-simulatorn."
+          alt="Aviat Husky SE-MCZ lifting off the water at sunset in the LBFK Simulator trailer."
         />
         <div className="feature-copy">
-          <div className="kicker">Flyg &nbsp;/&nbsp; Webbläsare</div>
+          <div className="kicker">Aviation &nbsp;/&nbsp; Browser</div>
           <h2>{simulator.name}</h2>
-          <p>Flyg över Norrbottens skärgård i en Cessna 172 eller en Husky på flottörer.</p>
+          <p>Fly a Cessna 172 or a Husky on floats over the islands of northern Sweden.</p>
           <a className="start" href={simulator.link.href} target="_blank" rel="noopener noreferrer">
-            Starta simulatorn <Icon name="external" />
+            Launch simulator <Icon name="external" />
           </a>
         </div>
       </article>
@@ -37,11 +37,11 @@ export function Home() {
           <div>
             <div className="kicker">Android</div>
             <h2>{slopeTrace.name}</h2>
-            <p>Se dina skidåk i 3D.</p>
+            <p>See your ski runs in 3D.</p>
           </div>
           <a
             href={slopeTrace.link.href}
-            aria-label="Till appen SlopeTrace"
+            aria-label="Get the app · SlopeTrace"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -56,7 +56,7 @@ export function Home() {
           </div>
           <a
             href={downloadManager.link.href}
-            aria-label="Till appen AMC Download Manager"
+            aria-label="Get the app · AMC Download Manager"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -67,9 +67,9 @@ export function Home() {
 
       <section>
         <div className="more-projects">
-          <h2>Fler projekt</h2>
-          <a href="/projekt/">
-            Visa alla {projectCount} <Icon name="right" />
+          <h2>More projects</h2>
+          <a href="/projects/">
+            View all {projectCount} <Icon name="right" />
           </a>
         </div>
         <ProjectList projects={preview} />

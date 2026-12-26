@@ -15,7 +15,7 @@ test('login and account-only cards expose only the approved public fields', () =
   assert.deepEqual(projects.find(project => project.name === 'APDStudio'), {
     name: 'APDStudio',
     icon: 'cube',
-    summary: 'Planera byggarbetsplatsens utformning i 3D.',
+    summary: 'Plan construction site layouts in 3D.',
     kind: 'login',
     href: 'https://apdstudio.se/',
   })
