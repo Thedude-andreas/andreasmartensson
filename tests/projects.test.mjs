@@ -66,13 +66,16 @@ test('retired Android packages and installation instructions stay out of public 
   assert.match(slope, /id="download"[\s\S]*<button\b[^>]*\bdisabled\b[^>]*>Download unavailable<\/button>[\s\S]*>Inactive</)
 })
 
-test('AMC invites are requested by email and require a separate Google Play opt-in', () => {
+test('AMC links to the tester group and keeps Google Play opt-in separate', () => {
   const page = readPage('AMCDM/index.html')
-  const href = page.match(/href="(mailto:[^"]+)">Request an invite by email<\/a>/)?.[1]
-  assert.ok(href)
-  const link = new URL(href.replaceAll('&amp;', '&'))
-  assert.equal(link.pathname, 'andreas@andreasmartensson.com')
-  assert.match(link.searchParams.get('subject'), /tester request/)
-  assert.match(link.searchParams.get('body'), /Google Play email address/)
-  assert.match(page, /14 days start when you opt in on Google Play/)
+  const section = page.split('id="testing"')[1].split('</section>')[0]
+  const links = [...section.matchAll(/href="([^"]+)"/g)]
+  assert.equal(links.length, 1)
+  const chooser = new URL(links[0][1].replaceAll('&amp;', '&'))
+  assert.equal(chooser.origin + chooser.pathname, 'https://accounts.google.com/AccountChooser')
+  assert.equal(chooser.searchParams.get('continue'), 'https://groups.google.com/g/amc-download-manager-testers')
+  assert.match(section, /same Google account/)
+  assert.match(section, /14 days start when you opt in on Google Play/)
+  assert.doesNotMatch(section, /mailto:|request an invite|<form/i)
+  assert.match(page, /mailto:andreas@andreasmartensson.com[^"]*">Send beta feedback/)
 })

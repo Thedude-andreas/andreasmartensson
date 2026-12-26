@@ -23,11 +23,19 @@ Android pages share the illustrations and wordmark under `public/vibe/`.
 
 ### Android availability
 
-SlopeTrace is offline. AMC Download Manager accepts requests by email for a
-closed test on Google Play. In Play Console, add an approved tester’s Google Play
-address to the closed track’s tester list, save and send them the opt-in link
-from the Testers tab. The tester must join with that account. The site does
-not enroll anyone automatically. Keep tester details out of this public repo.
+SlopeTrace is offline. Prospective AMC Download Manager testers can join the
+[Google Group](https://groups.google.com/g/amc-download-manager-testers) without approval. Use the same Google
+account for group membership and Google Play. The website opens Google's
+account chooser so signed-out visitors return to the correct group.
+In Play Console, select Google Groups under Closed testing → Alpha → Testers
+and use `amc-download-manager-testers@googlegroups.com` for the tester list.
+Keep individual tester details out of this public repo.
+
+When a release is available to closed testers, verify the web opt-in link in
+Play Console under Closed testing → Alpha → Testers. Add it as the second
+step in `public/AMCDM/index.html`, update the availability text and include
+the verified URL in the catalogue test. The 14 days begin at Google Play
+opt-in, independently of when the user joined the group.
 
 Keep app packages out of `public/`. Include `dist/.htaccess` when deploying the
 site so old package URLs return HTTP 410 even if the host still has a copy.
