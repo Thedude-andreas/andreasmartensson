@@ -24,9 +24,10 @@ Android pages share the illustrations and wordmark under `public/vibe/`.
 ### Android availability
 
 SlopeTrace is offline. Prospective AMC Download Manager testers can join the
-[Google Group](https://groups.google.com/g/amc-download-manager-testers) without approval. Use the same Google
+[Google Group](https://groups.google.com/g/amc-download-manager-testers/about) without approval. Use the same Google
 account for group membership and Google Play. The website opens Google's
-account chooser so signed-out visitors return to the correct group.
+account chooser and returns visitors to the public group information page.
+Only group owners can see the conversation list at the group's root URL.
 In Play Console, select Google Groups under Closed testing → Alpha → Testers
 and use `amc-download-manager-testers@googlegroups.com` for the tester list.
 Keep individual tester details out of this public repo.
