@@ -12,6 +12,10 @@
   RewriteEngine On
   RewriteBase /
 
+  # Retired Android downloads must stay unavailable even if old files remain on the host.
+  # Handle them before both the existing-file rule and the SPA fallback.
+  RewriteRule ^(?:SlopeTrace|AMCDM)/(?:.*\.(?:apk|aab|zip)|INSTALL\.txt)(?:/.*)?$ - [G,NC,L]
+
   # Force HTTP traffic over HTTPS before handling files or SPA routes.
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]

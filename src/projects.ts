@@ -25,17 +25,17 @@ export const simulator = {
 export const slopeTrace = {
   name: 'SlopeTrace',
   icon: 'app',
-  summary: 'Track your ski runs and view them in 3D.',
+  summary: 'A 3D ski tracker. Currently inactive.',
   kind: 'direct',
-  link: { label: 'Get the app', href: '/SlopeTrace/' },
+  link: { label: 'View project', href: '/SlopeTrace/' },
 } satisfies Project
 
 export const downloadManager = {
   name: 'AMC Download Manager',
   icon: 'app',
-  summary: 'Open your latest download with one tap.',
+  summary: 'Open your latest download with one tap. Testers wanted.',
   kind: 'direct',
-  link: { label: 'Get the app', href: '/AMCDM/' },
+  link: { label: 'Become a tester', href: '/AMCDM/' },
 } satisfies Project
 
 const apdStudio = {
@@ -83,7 +83,7 @@ export const categories: { title: string; projects: Project[] }[] = [
         summary: 'Plan a flight in Sweden and print your navigation log.',
         kind: 'description',
         text: 'Plot waypoints on a map and bring radio frequencies, fuel estimates and weight and balance calculations together in a printable flight log.',
-        link: { label: 'Open VFRplan', href: 'https://vfrplan.se/' },
+        link: { label: 'Sign in to VFRplan', href: 'https://vfrplan.se/' },
       },
       {
         name: 'OSH26',
