@@ -73,7 +73,7 @@ test('AMC links to the tester group and keeps Google Play opt-in separate', () =
   assert.equal(links.length, 2)
   const chooser = new URL(links[0][1].replaceAll('&amp;', '&'))
   assert.equal(chooser.origin + chooser.pathname, 'https://accounts.google.com/AccountChooser')
-  assert.equal(chooser.searchParams.get('continue'), 'https://groups.google.com/g/amc-download-manager-testers')
+  assert.equal(chooser.searchParams.get('continue'), 'https://groups.google.com/g/amc-download-manager-testers/about')
   assert.equal(links[1][1], 'https://play.google.com/apps/testing/se.andreasmartensson.downloadmanager')
   assert.doesNotMatch(section, /upcoming|isn.t open yet|when it opens/i)
   assert.match(section, /same Google account/)
