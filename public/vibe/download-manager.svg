@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" preserveAspectRatio="none">
+ <defs>
+  <filter id="am-noise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <linearGradient id="am-desert" x1=".1" x2="1" y1="0" y2=".6"><stop stop-color="#ffdfae"/><stop offset="1" stop-color="#f8a35d"/></linearGradient>
+  <linearGradient id="am-cover" x2=".8" y2="1"><stop stop-color="#ff6c29"/><stop offset=".56" stop-color="#f4511a"/><stop offset="1" stop-color="#cc3b14"/></linearGradient>
+  <pattern id="am-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".8" fill="#ac3e10"/></pattern>
+ </defs>
+ <path fill="url(#am-desert)" d="M0 0h480v180H0Z"/>
+ <path fill="#fff0bd" d="M234 180 480 23v15L290 180ZM292 138l188-91v6ZM233 121 416 0h13ZM353 0l-99 94L366 0Z" opacity=".53"/>
+ <path d="m275 180 205-99v99Z" fill="#ec7135"/>
+ <path d="m226 180 254-48v48Z" fill="url(#am-dots)" opacity=".55"/>
+ <g transform="rotate(-12 355 96)">
+  <path d="m284 146 136-9 102 31-158 23Z" fill="#842d1d" opacity=".67"/>
+  <path d="M285 149q-7 0-7-10l-6-97q0-7 8-7h42q5 0 10 5l8 9h70q6 0 6 5l4 80Z" fill="#853220" stroke="#622e22" stroke-width="2"/>
+  <path d="M279 141 273 42q0-6 8-6h41q5 0 10 5l8 9h69q7 0 7 5l-132 5Z" fill="#ff7a2c"/>
+  <path d="M293 139 284 52h113l6 86Z" fill="#173844"/>
+  <path d="m300 130-4-103h93l13 17v86Z" fill="#f0c687" stroke="#a97045"/>
+  <path d="M302 131 315 19h76l19 21-7 91Z" fill="#fff4d8" stroke="#c58f53" stroke-width="1.5"/>
+  <path d="M391 19v22l19-1Z" fill="#d99652"/>
+  <path d="m325 35 40 1m-41 7 55 2m-56 6 54 2" stroke="#d3ba8e" stroke-width="3"/>
+  <path d="M285 149q-8 0-6-7l5-71q0-5 7-5h55q5 0 10-5l4-3h71q8 0 6 8l-12 78q-1 6-7 6Z" fill="url(#am-cover)" stroke="#a33b1d" stroke-width="1.8"/>
+  <path d="m280 139 5-66q0-5 8-5h53l16-9h69" stroke="#ffab51" stroke-width="2.8" fill="none"/>
+  <path d="M358 76h15l-5 25h15l-26 22-17-22h15Zm-22 49h47l-1 6h-47Z" fill="#fff7db" transform="translate(-5 -1)"/>
+ </g>
+ <rect width="100%" height="100%" opacity=".25" style="mix-blend-mode:multiply" filter="url(#am-noise)"/>
+</svg>

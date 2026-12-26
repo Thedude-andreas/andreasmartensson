@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180" preserveAspectRatio="none">
+ <defs>
+  <filter id="am-noise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <linearGradient id="am-ice" x1="0" x2="1" y1=".3" y2="0"><stop stop-color="#d5ecee"/><stop offset="1" stop-color="#86c8e3"/></linearGradient>
+  <linearGradient id="am-rock" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#206a8f"/><stop offset="1" stop-color="#10374b"/></linearGradient>
+ </defs>
+ <path fill="url(#am-ice)" d="M0 0h480v180H0Z"/>
+ <circle cx="356" cy="70" r="52" fill="#ecf4e3"/>
+ <path d="M334 39 297 35l-23-8-44 12Zm-45 21-74-2 34-8 12 2Zm125-18 66-21v6Z" fill="#edf7f4" opacity=".8"/>
+ <path d="M122 180 234 95l29-30 20 9 23-19 19 6 36-26 15 9 12-10 14 14 50-18 28 1v149Z" fill="#f3f5e9"/>
+ <path d="m215 134 40-38 8-31 16 22 27-32-7 22-13 25 41-46-27 56-62 55Z" fill="#85b8cc"/>
+ <path d="M155 180 247 119l25-3 15-24 34-26 40-31 28 24 30 8 34-27 27-4v144Z" fill="#579ab5"/>
+ <path d="m300 91 61-56 22 32-16-9-3-9-13 18 2-18-29 36 4-9Z" fill="#dfebe7"/>
+ <path d="m204 180 67-56 27-7 10-12 30-10 15-26 22-17 8-12 17-11 13-15 12 14 16 7 11 15 28 4v126Z" fill="#fffbed"/>
+ <path d="m413 14-1 35-27 44 14-11-8 20 31-23-9 31 67-17V54l-28-4-11-15-16-7Z" fill="url(#am-rock)"/>
+ <path d="m404 33-38 57-28 19 19-28 20-26 1 11ZM295 126l41-24-25 23-30 20Zm18 7 59-33-19 20 9 2-51 26-61 32h-41Z" fill="#abd3e0"/>
+ <path d="m413 14 12 14 16 7 11 15 28 4v9l-39-21-4 9-12-19-4 7Zm-5 59 20-28-9 22-6 2-16 29Zm22 2 4-18 6 12 11 4 9 11Z" fill="#8ec2d5"/>
+ <path d="M239 180q58-18 112-46l83-54 30-8 16-11v119Z" fill="#e1eff0"/>
+ <path d="m284 180 108-52 18-21 41-16 29-19v108Z" fill="#78afc6"/>
+ <path d="M0 165q90 12 241-6l-24 21H0ZM195 180l70-19 39-2 50-19 68-14 58-38v92Z" fill="#f5f8ee"/>
+ <path d="M284 180q44-23 84-26l112-54v80Z" fill="#4886a3"/>
+ <path d="M478 113c-13 16-40 23-57 28-37 12-57 17-80 39h139v-67Z" fill="#194760"/>
+ <defs><symbol id="am-tree" viewBox="0 0 20 50"><path d="M10 0 8 10l1-1-3 9 2-1-4 9 3-2-5 10 4-2-5 8 5-2-6 9 9-3v6h2v-6l9 3-5-9 4 2-6-10 4 3-5-11 3 3-4-10 2 2-3-9 1 1Z"/></symbol></defs>
+ <g fill="#103849">
+  <use href="#am-tree" x="368" y="175.42" width="8" height="22"/>
+  <use href="#am-tree" x="384" y="163.7" width="9.5" height="25.8"/>
+  <use href="#am-tree" x="395" y="154.08" width="11" height="29.6"/>
+  <use href="#am-tree" x="406" y="144.46" width="12.5" height="33.4"/>
+  <use href="#am-tree" x="411" y="157.36" width="14" height="37.2"/>
+  <use href="#am-tree" x="425" y="146.48" width="15.5" height="41"/>
+  <use href="#am-tree" x="435" y="137.28" width="17" height="44.8"/>
+  <use href="#am-tree" x="444" y="128.5" width="18.5" height="48.6"/>
+  <use href="#am-tree" x="452" y="140.14" width="20" height="52.4"/>
+  <use href="#am-tree" x="461" y="131.36" width="21.5" height="56.2"/>
+  <use href="#am-tree" x="464" y="125.1" width="23" height="60"/>
+  <use href="#am-tree" x="472" y="116.74" width="24.5" height="63.8"/>
+  <use href="#am-tree" x="475" y="130.48" width="26" height="67.6"/>
+  <use href="#am-tree" x="480" y="123.38" width="27.5" height="71.4"/>
+ </g>
+ <defs><path id="am-line" d="M393 51 363 85l7 4-29 18q-8 6 8 6l21 1q8 2-6 9l-45 16q-13 5 0 5l9 1q21 0 11 8l-59 31" fill="none" stroke-linecap="round" stroke-linejoin="round"/></defs>
+ <use href="#am-line" stroke="#fff9de" stroke-width="6.8"/>
+ <use href="#am-line" stroke="#f65b29" stroke-width="3.3"/>
+ <circle cx="393" cy="51" r="6" fill="#f65b29" stroke="#fffbe7" stroke-width="2.5"/>
+ <rect width="100%" height="100%" opacity=".25" style="mix-blend-mode:multiply" filter="url(#am-noise)"/>
+</svg>
