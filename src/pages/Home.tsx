@@ -35,13 +35,13 @@ export function Home() {
         <article className="feature slope">
           <img src="/vibe/slopetrace.svg" width="480" height="180" alt="" />
           <div>
-            <div className="kicker">Android</div>
+            <div className="kicker">Android · Inactive</div>
             <h2>{slopeTrace.name}</h2>
-            <p>See your ski runs in 3D.</p>
+            <p>Ski tracking in 3D.</p>
           </div>
           <a
             href={slopeTrace.link.href}
-            aria-label="Get the app · SlopeTrace"
+            aria-label={`${slopeTrace.link.label} · ${slopeTrace.name}`}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -51,12 +51,12 @@ export function Home() {
         <article className="feature downloads">
           <img src="/vibe/download-manager.svg" width="480" height="180" alt="" />
           <div>
-            <div className="kicker">Android</div>
+            <div className="kicker">Android · Beta</div>
             <h2>{downloadManager.name}</h2>
           </div>
           <a
             href={downloadManager.link.href}
-            aria-label="Get the app · AMC Download Manager"
+            aria-label={`${downloadManager.link.label} · ${downloadManager.name}`}
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { categories, preview, projectCount } from '../src/projects.ts'
 
 const projects = categories.flatMap(({ projects }) => projects)
+const publicDir = new URL('../public/', import.meta.url)
+const readPage = path => readFileSync(new URL(path, publicDir), 'utf8')
 
 test('the catalogue has 18 distinct projects and includes every preview', () => {
   assert.equal(projectCount, 18)
@@ -41,4 +43,36 @@ test('links lead only to reviewed destinations and local project pages exist', (
   for (const url of destinations.filter(url => url.startsWith('/'))) {
     assert.ok(existsSync(new URL('../public' + url + 'index.html', import.meta.url)), url)
   }
+})
+
+test('only the ten linked projects have a destination, including VFRplan sign-in', () => {
+  const unlinked = projects.filter(project => !project.link && !project.href)
+  assert.deepEqual(unlinked.map(project => project.name).sort(), [
+    'AirVenture Map Lab', 'FADEC', 'LBFK Invoicer', 'METAR Display',
+    'OSH26', 'TempSense', 'Tidlapp', 'WBS Studio',
+  ])
+  assert.equal(projects.find(project => project.name === 'VFRplan').link.label, 'Sign in to VFRplan')
+})
+
+test('retired Android packages and installation instructions stay out of public pages', () => {
+  for (const app of ['SlopeTrace', 'AMCDM']) {
+    const files = readdirSync(new URL(app + '/', publicDir), { recursive: true })
+    assert.deepEqual(files.filter(name => /\.(?:apk|aab|zip)$|INSTALL\.txt$/i.test(name)), [])
+    for (const file of files.filter(name => name.endsWith('.html'))) {
+      assert.doesNotMatch(readPage(app + '/' + file), /<a\b[^>]*(?:\sdownload\b|href="[^"]*\.(?:apk|zip|aab)\b)/i)
+    }
+  }
+  const slope = readPage('SlopeTrace/index.html')
+  assert.match(slope, /id="download"[\s\S]*<button\b[^>]*\bdisabled\b[^>]*>Download unavailable<\/button>[\s\S]*>Inactive</)
+})
+
+test('AMC invites are requested by email and require a separate Google Play opt-in', () => {
+  const page = readPage('AMCDM/index.html')
+  const href = page.match(/href="(mailto:[^"]+)">Request an invite by email<\/a>/)?.[1]
+  assert.ok(href)
+  const link = new URL(href.replaceAll('&amp;', '&'))
+  assert.equal(link.pathname, 'andreas@andreasmartensson.com')
+  assert.match(link.searchParams.get('subject'), /tester request/)
+  assert.match(link.searchParams.get('body'), /Google Play email address/)
+  assert.match(page, /14 days start when you opt in on Google Play/)
 })

@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SlopeTrace - Android</title>
+    <meta name="description" content="SlopeTrace was an Android app for tracking ski runs in 3D. The service is inactive and downloads are unavailable." />
+    <title>SlopeTrace · Inactive</title>
     <link rel="icon" type="image/svg+xml" href="/vibe/am.svg" />
     <link rel="stylesheet" href="/vibe/apps.css" />
   </head>
@@ -12,44 +13,39 @@
       <a class="logo" href="/"><svg width="66" height="34" viewBox="0 0 66 34" aria-hidden="true"><use href="/vibe/am.svg#mark" /></svg>andreasmartensson.com</a>
       <nav aria-label="Project navigation">
         <a href="/projects/">All projects</a>
-        <a href="#download">Download</a>
+        <a href="#download">Availability</a>
       </nav>
     </header>
     <main>
       <section>
         <div class="banner ski">
-          <p class="eyebrow">Android test build</p>
+          <p class="eyebrow">Android · Inactive</p>
           <h1>SlopeTrace</h1>
         </div>
         <p class="lead">
-          Android app for alpine ski sessions with sensor fusion, 3D tracks without map tiles, and event-based stats.
-          Multiple riders can share the same session in real time with Supabase as the backend.
+          SlopeTrace recorded ski runs on Android. Skiers could share a session, compare speeds and replay their tracks together in 3D.
         </p>
       </section>
 
       <div class="grid">
         <section class="panel">
-          <h2>Overview</h2>
+          <h2>How it worked</h2>
           <ul>
-            <li>Create or join sessions, and explicitly start/stop tracking.</li>
-            <li>Collect GPS, barometer, and accelerometer data with fused altitude and smoothed speed.</li>
-            <li>Automatic segment classification: LIFT, DOWNHILL, and UNKNOWN.</li>
-            <li>3D rendering of multi-user tracks with rotatable camera and pinch zoom.</li>
+            <li>Skiers could start a shared session or join a friend’s and choose when to start and stop recording.</li>
+            <li>The app combined GPS, barometer and accelerometer readings to estimate altitude and speed.</li>
+            <li>It separated lift rides from downhill runs and marked uncertain sections as unknown.</li>
+            <li>Skiers could rotate and zoom in on everyone’s tracks in 3D.</li>
           </ul>
         </section>
 
         <section class="panel">
-          <h2>Key features</h2>
+          <h2>On the slopes</h2>
           <ul>
-            <li>Z-gate reduces false-positive classification:
-              LIFT is confirmed after +10 m and DOWNHILL after -10 m (the first 10 m is backfilled on confirmation).</li>
-            <li>Live view refreshes session trails continuously and marks riders as active/inactive.</li>
-            <li>Legend shows live speed and distance to active users in the current session.</li>
-            <li>Background tracking via foreground service.</li>
-            <li>Lift clustering: similar lift traces are grouped into the same physical lift, with editable names.</li>
-            <li>Session and event (run/lift) stats: time, speed, angle, airtime, and vertical drop.</li>
-            <li>Point-history export to JSON when leaving a session for continued analysis/tuning.</li>
-            <li>Account actions include sign up/login, logout in menu, and signed-in alias in header.</li>
+            <li>A 10 m change in altitude confirmed a lift ride or run, including the first 10 m.</li>
+            <li>Live tracks showed each skier’s speed and how far away they were.</li>
+            <li>Recording continued in the background. The app grouped repeat rides on the same lift under a name the skier could edit.</li>
+            <li>Stats included time, speed, slope angle, airtime and vertical drop for each run and the full session.</li>
+            <li>Skiers could export their recordings as JSON for further analysis.</li>
           </ul>
         </section>
       </div>
@@ -64,13 +60,12 @@
       </section>
 
       <section class="panel" id="download">
-        <h2>Download</h2>
+        <h2>Downloads</h2>
         <div class="actions">
-          <a class="btn primary" href="./SlopeTrace-debug-package.zip">Download APK package (zip)</a>
+          <button type="button" class="btn" disabled aria-describedby="status">Download unavailable</button>
+          <span class="status">Inactive</span>
         </div>
-        <p class="meta">The APK package contains a debug build (SlopeTrace-debug.apk) for quick testing.</p>
-        <p class="meta">Latest package update: 2026-03-07.</p>
-        <p class="meta">Data export is written to: Android/data/com.slopetrace/files/Documents/session_exports/</p>
+        <p id="status">The SlopeTrace service is offline. Downloads are disabled.</p>
       </section>
     </main>
   </body>
