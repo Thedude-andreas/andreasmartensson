@@ -5,115 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Download AMC Download Manager for Android and join the real-world beta test." />
     <title>AMC Download Manager – Android beta</title>
-    <style>
-      :root {
-        --bg: #101318;
-        --card: #191d24;
-        --muted: #aeb5c0;
-        --text: #e7eaf0;
-        --accent: #f38b3c;
-        --accent-2: #d96f23;
-        --line: #39414d;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-        background: radial-gradient(circle at top right, #252b35 0%, var(--bg) 42%);
-        color: var(--text);
-      }
-      a { color: var(--accent); }
-      .site-header { border-bottom: 1px solid var(--line); }
-      .site-nav {
-        width: min(920px, 100% - 2rem);
-        margin: 0 auto;
-        padding: 1rem 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-      }
-      .logo { color: var(--text); text-decoration: none; font-weight: 650; letter-spacing: 0.06em; }
-      .site-nav nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-      .site-nav nav a { color: var(--muted); text-decoration: none; }
-      .wrap { width: min(920px, 100% - 2rem); margin: 2rem auto 3rem; }
-      .hero, .panel {
-        background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: clamp(1.25rem, 4vw, 2rem);
-      }
-      .hero-heading { display: flex; align-items: center; gap: 1rem; }
-      .app-mark {
-        flex: 0 0 auto;
-        width: 72px;
-        height: 72px;
-        display: grid;
-        place-items: center;
-        border-radius: 18px;
-        background: #1b2d5c;
-        color: var(--accent);
-      }
-      .app-mark svg { width: 44px; height: 44px; }
-      h1 { margin: 0.25rem 0 0.65rem; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.05; }
-      .eyebrow { margin: 0; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.75rem; font-weight: 700; }
-      .lead { margin: 0; color: var(--muted); max-width: 68ch; line-height: 1.6; }
-      .release { display: inline-flex; margin-top: 1rem; padding: 0.35rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 0.9rem; }
-      .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
-      .panel h2 { margin: 0 0 0.8rem; font-size: 1.2rem; }
-      ul, ol { margin: 0; padding-left: 1.2rem; color: var(--muted); line-height: 1.75; }
-      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 52px;
-        padding: 0.8rem 1.1rem;
-        border-radius: 12px;
-        border: 1px solid transparent;
-        color: #241100;
-        text-decoration: none;
-        font-weight: 750;
-      }
-      .btn.primary { background: linear-gradient(180deg, var(--accent), var(--accent-2)); }
-      .btn.secondary { color: var(--text); background: rgba(255,255,255,0.04); border-color: var(--line); }
-      .notice { margin-top: 1rem; padding: 0.9rem 1rem; border-left: 3px solid var(--accent); background: rgba(243,139,60,0.08); color: var(--muted); line-height: 1.55; }
-      .meta { margin-top: 1rem; color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
-      .meta code { overflow-wrap: anywhere; word-break: break-all; }
-      .footer-links { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
-      @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
-      @media (max-width: 600px) {
-        .site-nav { align-items: flex-start; flex-direction: column; }
-        .hero-heading { align-items: flex-start; }
-        .app-mark { width: 60px; height: 60px; border-radius: 15px; }
-      }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="/vibe/am.svg" />
+    <link rel="stylesheet" href="/vibe/apps.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="site-nav">
-        <a class="logo" href="/">andreasmartensson.com</a>
-        <nav aria-label="Project navigation">
-          <a href="/">Home</a>
-          <a href="https://github.com/Thedude-andreas/AMC-Download-Manager">Source code</a>
-          <a href="./privacy/">Privacy</a>
-        </nav>
-      </div>
+    <header class="site-nav">
+      <a class="logo" href="/"><svg width="66" height="34" viewBox="0 0 66 34" aria-hidden="true"><use href="/vibe/am.svg#mark" /></svg>andreasmartensson.com</a>
+      <nav aria-label="Project navigation">
+        <a href="/projekt/">All projects</a>
+        <a href="#download">Download</a>
+        <a href="./privacy/">Privacy</a>
+      </nav>
     </header>
-
-    <main class="wrap">
-      <section class="hero">
-        <div class="hero-heading">
-          <div class="app-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5v2zm14-11h-4V3H9v6H5l7 7 7-7z"/></svg>
-          </div>
-          <div>
-            <p class="eyebrow">Android beta</p>
-            <h1>AMC Download Manager</h1>
-          </div>
+    <main>
+      <section>
+        <div class="banner">
+          <p class="eyebrow">Android beta</p>
+          <h1>AMC Download Manager</h1>
         </div>
         <p class="lead">Open your most recent download with one tap. AMC Download Manager keeps the latest file within easy thumb reach and adds focused tools for sharing, renaming, and deleting downloaded files.</p>
-        <span class="release">Version 1.1.0-beta.1 · Android 8.0 or newer</span>
+        <span class="meta">Version 1.1.0-beta.1 · Android 8.0 or newer</span>
       </section>
 
       <div class="grid">
@@ -139,13 +50,13 @@
         </section>
       </div>
 
-      <section class="panel" style="margin-top: 1rem;">
+      <section class="panel" id="download">
         <h2>Download the beta</h2>
         <div class="actions">
           <a class="btn primary" href="./AMCDM-release.apk" download>Download APK</a>
           <a class="btn secondary" href="./AMCDM-release-package.zip" download>Download ZIP package</a>
         </div>
-        <p class="notice"><strong>Android installation:</strong> Your browser may ask for permission to install apps from this source. Android will also warn that this is an app from outside Google Play. These prompts are expected for this private beta.</p>
+        <p class="notice"><strong>Android installation:</strong> Your browser may ask for permission to install apps from this source. Android will also warn that this is an app from outside Google Play. These prompts are expected for this beta.</p>
         <p class="meta">The APK is signed by Andreas Mårtensson. SHA-256: <code>812e7e28590c656fbf555e9be2282c9abcf8f4003f2b57075e9dd7c3b58f8da1</code></p>
         <div class="footer-links">
           <a href="./privacy/">Privacy policy</a>

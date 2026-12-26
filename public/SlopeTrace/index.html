@@ -1,104 +1,26 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SlopeTrace - Android</title>
-    <style>
-      :root {
-        --bg: #09111d;
-        --card: #112036;
-        --muted: #b8c7dc;
-        --text: #eef5ff;
-        --accent: #f97316;
-        --accent-2: #e35d0a;
-        --line: rgba(255, 255, 255, 0.14);
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-        background: radial-gradient(circle at top right, #15345d 0%, var(--bg) 46%);
-        color: var(--text);
-      }
-      .site-header {
-        border-bottom: 1px solid var(--line);
-        margin-bottom: 1.5rem;
-      }
-      .site-nav {
-        width: min(920px, 100% - 2rem);
-        margin: 0 auto;
-        padding: 1rem 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-      }
-      .logo {
-        color: var(--text);
-        text-decoration: none;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      .site-nav nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 0.8rem;
-      }
-      .site-nav nav a {
-        color: var(--muted);
-        text-decoration: none;
-      }
-      .site-nav nav a.active {
-        color: var(--accent);
-      }
-      .wrap { width: min(920px, 100% - 2rem); margin: 2rem auto 3rem; }
-      .hero, .panel {
-        background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 1.25rem;
-      }
-      .hero h1 { margin: 0.35rem 0 0.75rem; font-size: clamp(1.7rem, 4vw, 2.5rem); }
-      .eyebrow { margin: 0; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.75rem; }
-      .lead { margin: 0; color: var(--muted); max-width: 70ch; line-height: 1.55; }
-      .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
-      .panel h2 { margin: 0 0 0.8rem; font-size: 1.2rem; }
-      ul { margin: 0; padding-left: 1rem; color: var(--muted); line-height: 1.7; }
-      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
-        padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid transparent;
-        color: #fff; text-decoration: none; font-weight: 600;
-      }
-      .btn.primary { background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-color: rgba(255,255,255,0.22); }
-      .btn.secondary { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
-      .meta { margin-top: 1rem; color: var(--muted); font-size: 0.93rem; }
-      .back { margin-top: 1.25rem; }
-      .back a { color: #9fd0ff; }
-      @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
-      @media (max-width: 760px) {
-        .site-nav { flex-direction: column; align-items: flex-start; }
-      }
-    </style>
+    <link rel="icon" type="image/svg+xml" href="/vibe/am.svg" />
+    <link rel="stylesheet" href="/vibe/apps.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="site-nav">
-        <a class="logo" href="/">andreasmartensson.com</a>
-        <nav>
-          <a href="/">Home</a>
-          <a href="/iss">ISS Dashboard</a>
-          <a href="https://tempsense.andreasmartensson.com" target="_blank" rel="noreferrer">Tempsense</a>
-        </nav>
-      </div>
+    <header class="site-nav">
+      <a class="logo" href="/"><svg width="66" height="34" viewBox="0 0 66 34" aria-hidden="true"><use href="/vibe/am.svg#mark" /></svg>andreasmartensson.com</a>
+      <nav aria-label="Project navigation">
+        <a href="/projekt/">All projects</a>
+        <a href="#download">Download</a>
+      </nav>
     </header>
-    <div class="wrap">
-      <section class="hero">
-        <p class="eyebrow">andreasmartensson.com / SlopeTrace</p>
-        <h1>SlopeTrace (Android)</h1>
+    <main>
+      <section>
+        <div class="banner ski">
+          <p class="eyebrow">Android test build</p>
+          <h1>SlopeTrace</h1>
+        </div>
         <p class="lead">
           Android app for alpine ski sessions with sensor fusion, 3D tracks without map tiles, and event-based stats.
           Multiple riders can share the same session in real time with Supabase as the backend.
@@ -107,7 +29,7 @@
 
       <div class="grid">
         <section class="panel">
-          <h2>Documentation: Overview</h2>
+          <h2>Overview</h2>
           <ul>
             <li>Create or join sessions, and explicitly start/stop tracking.</li>
             <li>Collect GPS, barometer, and accelerometer data with fused altitude and smoothed speed.</li>
@@ -117,7 +39,7 @@
         </section>
 
         <section class="panel">
-          <h2>Documentation: Key Features</h2>
+          <h2>Key features</h2>
           <ul>
             <li>Z-gate reduces false-positive classification:
               LIFT is confirmed after +10 m and DOWNHILL after -10 m (the first 10 m is backfilled on confirmation).</li>
@@ -132,8 +54,8 @@
         </section>
       </div>
 
-      <section class="panel" style="margin-top: 1rem;">
-        <h2>Technical Stack</h2>
+      <section class="panel">
+        <h2>Technical details</h2>
         <ul>
           <li>Kotlin + Jetpack Compose + OpenGL ES rendering.</li>
           <li>Room local datastore.</li>
@@ -141,7 +63,7 @@
         </ul>
       </section>
 
-      <section class="panel" style="margin-top: 1rem;">
+      <section class="panel" id="download">
         <h2>Download</h2>
         <div class="actions">
           <a class="btn primary" href="./SlopeTrace-debug-package.zip">Download APK package (zip)</a>
@@ -149,8 +71,7 @@
         <p class="meta">The APK package contains a debug build (SlopeTrace-debug.apk) for quick testing.</p>
         <p class="meta">Latest package update: 2026-03-07.</p>
         <p class="meta">Data export is written to: Android/data/com.slopetrace/files/Documents/session_exports/</p>
-        <p class="back"><a href="/">← Back to home</a></p>
       </section>
-    </div>
+    </main>
   </body>
 </html>

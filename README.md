@@ -10,19 +10,26 @@ This repo owns:
 
 Project source code should live in its own repo. The portal links to those projects and may host static download pages when needed.
 
-## Related Repos
+## Project catalogue
 
-- `iss-dashboard` -> `https://iss.andreasmartensson.com`
-- `bosse-hoppar` -> `https://andreasmartensson.com/bosse-hoppar/`
-- `tidlapp` -> `https://tidlapp.andreasmartensson.com`
-- `AMC-Download-Manager` -> Android app source, linked from `/AMCDM/`
+The home page highlights three projects. The full catalogue lives at `/projekt/`.
+Both views use the same public descriptions in `src/projects.ts`. Choose a direct
+link, a login link, an account-only label, or a description with an optional
+public link. Review the text and links before adding them to the public repository.
+The tests in `tests/projects.test.mjs` track the reviewed destinations.
+
+The simulator still comes from the Norrbotten trailer. The portal and the static
+Android download pages share the illustrations and wordmark under `public/vibe/`.
 
 ## Local Development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
+
+Use Node.js 22.12 or later. Run `npm test`, `npm run lint` and `npm run build`
+before review. To test the built site locally, run `npm run preview`.
 
 ## Deploy
 
