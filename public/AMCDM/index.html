@@ -7,8 +7,9 @@
     <title>AMC Download Manager – Android beta</title>
     <link rel="icon" type="image/svg+xml" href="/vibe/am.svg" />
     <link rel="stylesheet" href="/vibe/apps.css" />
+    <script type="module" src="./testing.js"></script>
   </head>
-  <body>
+  <body class="amc">
     <header class="site-nav">
       <a class="logo" href="/"><svg width="66" height="34" viewBox="0 0 66 34" aria-hidden="true"><use href="/vibe/am.svg#mark" /></svg>andreasmartensson.com</a>
       <nav aria-label="Project navigation">
@@ -20,41 +21,51 @@
     <main>
       <section>
         <div class="banner">
-          <p class="eyebrow">Android beta</p>
+          <p class="eyebrow">Android 8.0+ · Beta</p>
           <h1>AMC Download Manager</h1>
         </div>
-        <p class="lead">Open your latest download with one tap. Share, rename or delete files without digging through folders.</p>
+        <p class="lead">Open your latest download with one tap.</p>
       </section>
 
       <section class="panel" id="testing" aria-labelledby="test-heading">
-        <h2 id="test-heading">Help test AMC Download Manager</h2>
-        <p>Have an Android phone running Android 8.0 or later? Use the same Google account for Google Groups and Google Play. Already in the group? Go straight to step 2.</p>
+        <h2 id="test-heading">Get the Android beta</h2>
+        <p>Use the same Google account throughout. Already in the group? Start at step 2.</p>
         <ol class="steps">
           <li>
-            <strong>Join the tester group</strong>
-            Select <em>Join group</em> in Google Groups. No invitation or approval needed.
-            <div class="actions">
-              <a class="btn" href="https://accounts.google.com/AccountChooser?continue=https://groups.google.com/g/amc-download-manager-testers/about&amp;faa=1" target="_blank" rel="noopener noreferrer">Join the Google Group</a>
-            </div>
+            <a id="group" href="https://accounts.google.com/AccountChooser?continue=https://groups.google.com/g/amc-download-manager-testers/about&amp;faa=1" target="_blank" rel="noopener noreferrer" aria-current="step" aria-labelledby="group-title" aria-describedby="group-help">
+              <strong id="group-title">Join the Google Group</strong>
+              <span id="group-help">Tap <b>Join group</b> and confirm. <b>Close that tab</b> to return here for step 2.</span>
+            </a>
           </li>
           <li>
-            <strong>Sign up for the test</strong>
-            Select <em>Become a tester</em>, then follow the link to install the app.
-            <div class="actions">
-              <a class="btn" href="https://play.google.com/apps/testing/se.andreasmartensson.downloadmanager" target="_blank" rel="noopener noreferrer">Opt in on Google Play</a>
-            </div>
+            <a id="opt-in" href="https://play.google.com/apps/testing/se.andreasmartensson.downloadmanager" target="_blank" rel="noopener noreferrer" aria-labelledby="opt-in-title" aria-describedby="opt-in-help">
+              <strong id="opt-in-title">Join on Google Play</strong>
+              <span id="opt-in-help">Tap <b>Become a tester</b>, then “download it on Google Play” or return here for step 3.</span>
+            </a>
           </li>
           <li>
-            <strong>Try the app</strong>
-            Stay in the group and remain opted in for at least 14 days in a row. Try your usual downloads and send feedback below.
+            <a id="install" href="https://play.google.com/store/apps/details?id=se.andreasmartensson.downloadmanager" target="_blank" rel="noopener noreferrer" aria-labelledby="install-title" aria-describedby="install-help">
+              <strong id="install-title">Install the app</strong>
+              <span id="install-help">After step 2, tap <b>Install</b> in the Play Store on your phone.</span>
+            </a>
           </li>
         </ol>
-        <p class="notice">Your 14 days start when you opt in on Google Play. If you can’t access the test, check which account is active in Google Play and try again after a few minutes.</p>
+        <details class="signup-help">
+          <summary>Having trouble joining?</summary>
+          <ul>
+            <li>Opened this page in Facebook? Open it in your phone’s browser and try again.</li>
+            <li>See <b>Leave group</b>? You’re already a member. Continue with step 2.</li>
+            <li>See <b>App not available</b>? Check that Google Groups and the Play Store on your phone use the same account. Wait a few minutes, then try step 2 again.</li>
+            <li>See <b>You are a tester</b>? Go straight to step 3 to install the app.</li>
+          </ul>
+        </details>
+        <p class="notice">Your 14 days start when you opt in on Google Play. Stay in both the group and the test for the full two weeks.</p>
       </section>
 
       <div class="grid">
         <section class="panel">
           <h2>What to test</h2>
+          <p>Try the app a few times over the next two weeks and send feedback below.</p>
           <ul>
             <li>Grant file access and confirm Downloads appears.</li>
             <li>Open the newest file using the orange action.</li>

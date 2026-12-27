@@ -32,11 +32,16 @@ In Play Console, select Google Groups under Closed testing → Alpha → Testers
 and use `amc-download-manager-testers@googlegroups.com` for the tester list.
 Keep individual tester details out of this public repo.
 
-The [Google Play opt-in page](https://play.google.com/apps/testing/se.andreasmartensson.downloadmanager)
-is the second step in `public/AMCDM/index.html`. Before deploying, verify
-the web link under Closed testing → Alpha → Testers in Play Console and
-open it with a group member's Google account. The 14 days begin at Google
-Play opt-in, independently of when the user joined the group.
+Testers must [opt in on Google Play](https://play.google.com/apps/testing/se.andreasmartensson.downloadmanager)
+after joining the group. The 14 days begin at opt-in. The third step links
+directly to the [Play Store listing](https://play.google.com/store/apps/details?id=se.andreasmartensson.downloadmanager)
+for installation. Before deploying, verify both links under Closed testing →
+Alpha → Testers and open them with a group member's Google account.
+
+All three links work without JavaScript. The guide highlights the next step
+in the current tab without checking membership or tracking testers. To help
+someone resume, share `/AMCDM/#opt-in` after joining the group or
+`/AMCDM/#install` after Google Play confirms enrolment.
 
 Keep app packages out of `public/`. Include `dist/.htaccess` when deploying the
 site so old package URLs return HTTP 410 even if the host still has a copy.
