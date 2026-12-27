@@ -66,15 +66,21 @@ test('retired Android packages and installation instructions stay out of public 
   assert.match(slope, /id="download"[\s\S]*<button\b[^>]*\bdisabled\b[^>]*>Download unavailable<\/button>[\s\S]*>Inactive</)
 })
 
-test('AMC links to the tester group and keeps Google Play opt-in separate', () => {
+test('AMC offers group membership, Play opt-in and installation in that order without requiring JavaScript', () => {
   const page = readPage('AMCDM/index.html')
   const section = page.split('id="testing"')[1].split('</section>')[0]
   const links = [...section.matchAll(/href="([^"]+)"/g)]
-  assert.equal(links.length, 2)
+  assert.deepEqual([...section.matchAll(/<a id="([^"]+)"/g)].map(match => match[1]), ['group', 'opt-in', 'install'])
+  assert.equal(links.length, 3)
   const chooser = new URL(links[0][1].replaceAll('&amp;', '&'))
   assert.equal(chooser.origin + chooser.pathname, 'https://accounts.google.com/AccountChooser')
   assert.equal(chooser.searchParams.get('continue'), 'https://groups.google.com/g/amc-download-manager-testers/about')
   assert.equal(links[1][1], 'https://play.google.com/apps/testing/se.andreasmartensson.downloadmanager')
+  assert.equal(links[2][1], 'https://play.google.com/store/apps/details?id=se.andreasmartensson.downloadmanager')
+  assert.equal(section.match(/target="_blank" rel="noopener noreferrer"/g)?.length, 3)
+  assert.match(section, /Close that tab.*step 2/)
+  assert.match(section, /Become a tester.*download it on Google Play.*step 3/)
+  assert.match(section, /<b>Install<\/b>/)
   assert.doesNotMatch(section, /upcoming|isn.t open yet|when it opens/i)
   assert.match(section, /same Google account/)
   assert.match(section, /14 days start when you opt in on Google Play/)
