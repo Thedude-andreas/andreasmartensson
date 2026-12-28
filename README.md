@@ -12,7 +12,11 @@ Project source code lives in its own repo. The portal links to the projects.
 
 ## Project catalogue
 
-The home page highlights three projects. The full catalogue lives at `/projects/`. The previous `/projekt/` address also works.
+The home page highlights three projects and lists all three construction tools
+under More projects. The full catalogue lives at `/projects/`. The previous
+`/projekt/` address also works. Both views show project links alongside the
+Details control, so opening the description is optional.
+
 Both views use the same public descriptions in `src/projects.ts`. Choose a direct
 link, a login link, an account-only label, or a description with an optional
 public link. Review the text and links before adding them to the public repository.

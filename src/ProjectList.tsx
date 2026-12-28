@@ -37,20 +37,20 @@ function ProjectRow({ project }: { project: Project }) {
 
   if (project.kind === 'description') {
     return (
-      <details>
-        <summary className="project-row">
-          {info}
-          <span className="action">
-            <span className="expand">Details</span>
-            <span className="collapse">Close</span>
-            <span className="toggle" aria-hidden="true" />
-          </span>
-        </summary>
-        <div className="description">
-          <p>{project.text}</p>
-          {project.link && <ProjectLink link={project.link} project={project.name} />}
-        </div>
-      </details>
+      <>
+        <details>
+          <summary className="project-row">
+            {info}
+            <span className="action">
+              <span className="expand">Details</span>
+              <span className="collapse">Close</span>
+              <span className="toggle" aria-hidden="true" />
+            </span>
+          </summary>
+          <p className="description">{project.text}</p>
+        </details>
+        {project.link && <ProjectLink link={project.link} project={project.name} />}
+      </>
     )
   }
 

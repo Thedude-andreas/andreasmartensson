@@ -159,14 +159,19 @@ footer a:last-child { white-space: nowrap; flex: none; }
   margin-bottom: 1.25cqw;
 }
 .projects { border-bottom: 1px solid var(--edge); list-style: none; padding: 0; }
-.projects li { border-top: 1px solid var(--edge); }
+.projects li {
+  border-top: 1px solid var(--edge);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  padding: max(7px, .8cqw) 0;
+}
+.projects li > a { min-width: max(78px, 9cqw); justify-content: flex-end; }
 .project-row {
   display: grid;
-  grid-template-columns: 28% minmax(0, 1fr) max(132px, 19%);
+  grid-template-columns: 28cqw minmax(0, 1fr) auto;
   align-items: center;
-  gap: 2%;
-  padding: .8cqw 0;
-  min-height: 58px;
+  gap: 2cqw;
 }
 .project-name { display: flex; align-items: center; gap: 1.38cqw;
   font-size: clamp(15px, 1.9cqw, 23px); font-weight: 640; line-height: 1.19; letter-spacing: -.032em; }
@@ -183,6 +188,11 @@ footer a:last-child { white-space: nowrap; flex: none; }
   min-height: 44px;
 }
 .restricted { color: var(--mid); font-weight: 400; }
+a.action {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-underline-offset: .22em;
+}
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .collapse, details[open] .expand { display: none; }
@@ -191,8 +201,7 @@ details[open] .collapse { display: inline; }
 .toggle::before, .toggle::after { content: ""; grid-area: 1/1; width: .82em; height: 1.5px; background: currentColor; }
 .toggle::after { transform: rotate(90deg); }
 details[open] .toggle::after { display: none; }
-.description { padding: 0 15% 1.65cqw 30%; font-size: clamp(14px, 1.66cqw, 21px); line-height: 1.55; }
-.description a { margin-top: .2em; }
+.description { padding: .8cqw 10% .85cqw 30cqw; font-size: clamp(14px, 1.66cqw, 21px); line-height: 1.55; }
 summary:hover .action, a.action:hover, .apps a:hover, .more-projects a:hover, footer a:hover {
   text-decoration: underline;
   text-underline-offset: .22em;
@@ -210,8 +219,8 @@ summary:hover .action, a.action:hover, .apps a:hover, .more-projects a:hover, fo
   .start { margin-top: 1.8cqw; }
   .apps article { padding: 6% 0 3% 6.35%; }
   .apps h2 { margin-top: 8px; }
-  .project-row { grid-template-columns: 30% 1fr 132px; }
-  .description { padding-left: 32%; }
+  .project-row { grid-template-columns: 30cqw 1fr auto; }
+  .description { padding-left: 32cqw; }
 }
 
 @container (max-width: 645px) {
@@ -235,11 +244,13 @@ summary:hover .action, a.action:hover, .apps a:hover, .more-projects a:hover, fo
   .apps p { font-size: clamp(13px, 3.7cqw, 18px); margin-top: 4px; }
   .apps a { min-height: 40px; font-size: clamp(14px, 3.75cqw, 17px); }
   .more-projects { margin: 28px 0 14px; }
-  .project-row { padding: 16px 0; grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .projects li { padding: 16px 0; }
+  .projects li > a { min-width: 70px; }
+  .project-row { grid-template-columns: 1fr auto; gap: 6px 12px; }
   .summary { grid-column: 1/-1; grid-row: 2; }
-  .project-row .action { grid-column: 2; grid-row: 1; margin-block: -10px; }
+  .action { grid-column: 2; grid-row: 1; margin-block: -10px; }
   .project-name { gap: 8px; font-size: 16px; }
-  .description { padding: 0 3% 15px 0; }
+  .description { padding: 12px 0 0; }
   .category { margin-top: 29px; }
   .category h2 { margin-bottom: 13px; }
   .catalogue-title { padding-top: 25px; }

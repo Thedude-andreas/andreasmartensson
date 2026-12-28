@@ -38,13 +38,31 @@ export const downloadManager = {
   link: { label: 'Become a tester', href: '/AMCDM/' },
 } satisfies Project
 
-const apdStudio = {
-  name: 'APDStudio',
-  icon: 'cube',
-  summary: 'Plan construction site layouts in 3D.',
-  kind: 'login',
-  href: 'https://apdstudio.se/',
-} satisfies Project
+const construction = [
+  {
+    name: 'APDStudio',
+    icon: 'cube',
+    summary: 'Plan construction site layouts in 3D.',
+    kind: 'login',
+    href: 'https://apdstudio.se/',
+  },
+  {
+    name: 'WBS Studio',
+    icon: 'drawing',
+    summary: 'Link work packages to construction drawings.',
+    kind: 'description',
+    text: 'Break a project down into work packages, describe the scope of each one and attach the relevant drawings. Export the structure and descriptions as project documents.',
+    link: { label: 'Open', href: 'https://wbs.andreasmartensson.com/' },
+  },
+  {
+    name: 'Tidlapp',
+    icon: 'file',
+    summary: 'Manage digital delivery notes on construction projects.',
+    kind: 'description',
+    text: 'A prototype for importing delivery notes, reviewing deliveries and comparing actual costs with the original estimate.',
+    link: { label: 'Open', href: 'https://tidlapp.andreasmartensson.com/' },
+  },
+] satisfies Project[]
 
 const storgrundet = {
   name: 'Storgrundet',
@@ -52,7 +70,7 @@ const storgrundet = {
   summary: 'Follow the horse-drawn railway at Törefors in 1875.',
   kind: 'description',
   text: 'Lead a horse pulling two ore wagons across the bridge to Storgrundet. Signal the crane operator at the quay, then watch from the barge as the crane lifts each wagon.',
-  link: { label: 'Visit Storgrundet', href: 'https://torefors-bruk.caterpillar-80.chatgpt.site/' },
+  link: { label: 'Visit', href: 'https://torefors-bruk.caterpillar-80.chatgpt.site/' },
 } satisfies Project
 
 const tempSense = {
@@ -62,7 +80,7 @@ const tempSense = {
   kind: 'restricted',
 } satisfies Project
 
-export const preview = [apdStudio, storgrundet, tempSense]
+export const preview = [...construction, storgrundet, tempSense]
 
 export const categories: { title: string; projects: Project[] }[] = [
   {
@@ -75,7 +93,7 @@ export const categories: { title: string; projects: Project[] }[] = [
         summary: 'Practice using flight instruments on an iPad.',
         kind: 'description',
         text: 'Switch between the instrument panel and the moving map, or use both side by side. Use the touchscreen or connect physical controls to build your own panel.',
-        link: { label: 'Open AXIS', href: 'https://sim.lbfk.com/axis/' },
+        link: { label: 'Open', href: 'https://sim.lbfk.com/axis/' },
       },
       {
         name: 'VFRplan',
@@ -83,7 +101,7 @@ export const categories: { title: string; projects: Project[] }[] = [
         summary: 'Plan a flight in Sweden and print your navigation log.',
         kind: 'description',
         text: 'Plot waypoints on a map and bring radio frequencies, fuel estimates and weight and balance calculations together in a printable flight log.',
-        link: { label: 'Sign in to VFRplan', href: 'https://vfrplan.se/' },
+        link: { label: 'Sign in', href: 'https://vfrplan.se/' },
       },
       {
         name: 'OSH26',
@@ -108,26 +126,7 @@ export const categories: { title: string; projects: Project[] }[] = [
       },
     ],
   },
-  {
-    title: 'Construction',
-    projects: [
-      apdStudio,
-      {
-        name: 'WBS Studio',
-        icon: 'drawing',
-        summary: 'Link work packages to construction drawings.',
-        kind: 'description',
-        text: 'Break a project down into work packages, describe the scope of each one and attach the relevant drawings. Export the structure and descriptions as project documents.',
-      },
-      {
-        name: 'Tidlapp',
-        icon: 'file',
-        summary: 'Manage digital delivery notes on construction projects.',
-        kind: 'description',
-        text: 'A prototype for importing delivery notes, reviewing deliveries and comparing actual costs with the original estimate.',
-      },
-    ],
-  },
+  { title: 'Construction', projects: construction },
   {
     title: 'Games',
     projects: [
@@ -138,15 +137,15 @@ export const categories: { title: string; projects: Project[] }[] = [
         summary: 'A collection of mini-games starring Bosse.',
         kind: 'description',
         text: 'Jump over elephants, hunt for carrots in a maze or try to outsmart the goalie on the ice.',
-        link: { label: 'Visit the arcade', href: 'https://andreasmartensson.com/bosse-hoppar/' },
+        link: { label: 'Play', href: 'https://andreasmartensson.com/bosse-hoppar/' },
       },
       {
         name: '99 Nights in Kronan',
         icon: 'game',
-        summary: 'Help a rabbit survive the nights in Kronan.',
+        summary: 'Help a rabbit survive the nights in Kronan. In Swedish.',
         kind: 'description',
         text: 'Search the neighborhood for carrots while the sun is up. After dark, keep clear of the fox and the cat.',
-        link: { label: 'Play in Swedish', href: '/99-natter-pa-kronan/' },
+        link: { label: 'Play', href: '/99-natter-pa-kronan/' },
       },
     ],
   },
@@ -159,7 +158,7 @@ export const categories: { title: string; projects: Project[] }[] = [
         summary: 'Track the International Space Station in real time.',
         kind: 'description',
         text: 'Follow the station’s orbit on a map and see how its onboard systems are running using public telemetry from NASA.',
-        link: { label: 'View dashboard', href: 'https://iss.andreasmartensson.com/' },
+        link: { label: 'Open', href: 'https://iss.andreasmartensson.com/' },
       },
       tempSense,
       {
