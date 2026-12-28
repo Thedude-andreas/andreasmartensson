@@ -26,6 +26,16 @@ test('login and account-only cards expose only the approved public fields', () =
   assert.deepEqual(Object.keys(temp).sort(), ['icon', 'kind', 'name', 'summary'])
 })
 
+test('the home page and catalogue link to the same three construction tools', () => {
+  const construction = categories.find(category => category.title === 'Construction').projects
+  assert.deepEqual(construction.map(project => [project.name, project.href ?? project.link?.href]), [
+    ['APDStudio', 'https://apdstudio.se/'],
+    ['WBS Studio', 'https://wbs.andreasmartensson.com/'],
+    ['Tidlapp', 'https://tidlapp.andreasmartensson.com/'],
+  ])
+  for (const project of construction) assert.ok(preview.includes(project))
+})
+
 test('links lead only to reviewed destinations and local project pages exist', () => {
   const destinations = projects.flatMap(project => project.link?.href ?? project.href ?? [])
   assert.deepEqual(destinations.sort(), [
@@ -37,21 +47,23 @@ test('links lead only to reviewed destinations and local project pages exist', (
     'https://iss.andreasmartensson.com/',
     'https://sim.lbfk.com/',
     'https://sim.lbfk.com/axis/',
+    'https://tidlapp.andreasmartensson.com/',
     'https://torefors-bruk.caterpillar-80.chatgpt.site/',
     'https://vfrplan.se/',
+    'https://wbs.andreasmartensson.com/',
   ])
   for (const url of destinations.filter(url => url.startsWith('/'))) {
     assert.ok(existsSync(new URL('../public' + url + 'index.html', import.meta.url)), url)
   }
 })
 
-test('only the ten linked projects have a destination, including VFRplan sign-in', () => {
+test('only the six unlinked projects have no destination and VFRplan retains sign-in', () => {
   const unlinked = projects.filter(project => !project.link && !project.href)
   assert.deepEqual(unlinked.map(project => project.name).sort(), [
     'AirVenture Map Lab', 'FADEC', 'LBFK Invoicer', 'METAR Display',
-    'OSH26', 'TempSense', 'Tidlapp', 'WBS Studio',
+    'OSH26', 'TempSense',
   ])
-  assert.equal(projects.find(project => project.name === 'VFRplan').link.label, 'Sign in to VFRplan')
+  assert.equal(projects.find(project => project.name === 'VFRplan').link.label, 'Sign in')
 })
 
 test('retired Android packages and installation instructions stay out of public pages', () => {
